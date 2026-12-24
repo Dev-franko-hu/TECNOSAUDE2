@@ -1,8 +1,10 @@
 "use client";
 import React, { useState as state, useEffect as effect } from "react";
+import {ExerciseLibrary} from "./exercise-library";
 import { ConsultationGate, RequestDetails, planNames, statusNames } from "./consultation";
 import { FoodPicker, MealDiary } from "./nutrition";
 import { foodCatalog, nutrients, mealGroups, fmt, known, total as nutritionTotal, Food } from "./lib/nutrition";
+import {consentVersion} from "./lib/intake";
 import {authClient,mutate,photos as listPhotos,uploadPhoto,deletePhoto} from "./lib/neon-client";
 import {
   LayoutDashboard,
@@ -198,7 +200,9 @@ export default function Platform({ seed }: { seed: any }) {
     [login, G] = state(false),
     [recovery, setRecovery] = state(false),
     [recoveryEmail,setRecoveryEmail] = state(""),
-    [selectedPlan,setSelectedPlan] = state("");
+    [selectedPlan,setSelectedPlan] = state(""),
+    [clientQuery,setClientQuery] = state(""),
+    [clientStatus,setClientStatus] = state("todos");
   const local = !!seed;
   async function run(fn: () => Promise<any>) {
     B(true);
@@ -226,7 +230,7 @@ export default function Platform({ seed }: { seed: any }) {
     }
     const session=await authClient.getSession({query:{}});
     if(session.error)throw Error("Não foi possível consultar a sessão.");
-    if(!session.data?.user){G(true);return;}
+    if(!session.data?.user){S(undefined);W("");G(true);return;}
     const res=await fetch("/api/painel",{cache:"no-store"});
     if (!res.ok)
       throw Error(
@@ -344,7 +348,7 @@ export default function Platform({ seed }: { seed: any }) {
     user = store.profiles.find((x: Obj) => x.id === who),
     doc = store.docs.find((x: Obj) => x.id === who);
   if(!me) return <main className="login"><h2>Perfil indisponível</h2><p>Entre novamente ou contate a equipe.</p><button onClick={()=>run(async()=>{await authClient.signOut({});location.reload()})}>Sair</button></main>;
-  if(!local&&me.role==="aluno"&&myRequest?.status!=="active")return <ConsultationGate request={myRequest} selected={selectedPlan} busy={busy} error={err} refresh={()=>run(load)} logout={()=>run(async()=>{await authClient.signOut({});location.reload()})} submit={(plan,intake)=>run(async()=>{await mutate({action:"request",plan,intake});await load()})}/>;
+  if(!local&&me.role==="aluno"&&myRequest?.status!=="active")return <ConsultationGate request={myRequest} selected={selectedPlan} busy={busy} error={err} refresh={()=>run(load)} logout={()=>run(async()=>{await authClient.signOut({});location.reload()})} submit={(plan,intake)=>run(async()=>{await mutate({action:"request",plan,intake,consent:consentVersion});await load()})}/>;
   if(!doc||!user) return <main className="login"><h2>Plano indisponível</h2><button onClick={()=>run(load)}>Atualizar</button></main>;
   const activeRequest = store.consultations?.find((x:Obj)=>x.student_id===who);
   const canTrain = !activeRequest || activeRequest.plan!=="dieta";
@@ -469,6 +473,7 @@ export default function Platform({ seed }: { seed: any }) {
       x,
       (v) => {if(v.demo&&!/^https:\/\/[^\s]+$/.test(v.demo)){E("Informe um link HTTPS.");return;}list("ex", { ...x, ...v, day: Number(v.day) });},
     );
+  const openLibrary=()=>dialog("Biblioteca de exercícios",<ExerciseLibrary existing={d.ex} choose={e=>exercise({...e.template,id:undefined,day:idx,rest:e.template?.rest??60,intensity:e.template?.intensity||"Moderado",name:e.name,tip:e.template?.tip||"",muscle:e.muscle,equipment:e.equipment})}/>);
   const numbers = (arr: string[]) =>
     Object.fromEntries(arr.map((k) => [k, [k + " (opcional)", 0, 99999]]));
   const meal = (x: Obj = {}) =>
@@ -770,7 +775,7 @@ export default function Platform({ seed }: { seed: any }) {
     R("");
     go(0);
   }
-  const active = ex.length || idx === 3;
+  const active = ex.length>0 || (idx === 3 && Boolean(d.cardio));
   const percent = total ? Math.min(100, Math.round((100 * done) / total)) : 0;
   return (
     <div
@@ -954,7 +959,7 @@ export default function Platform({ seed }: { seed: any }) {
                 <button onClick={() => exercise()}>
                   <Plus /> Exercício
                 </button>
-                <button onClick={()=>dialog("Biblioteca de exercícios",<div className="food-results">{d.ex.filter((x:Obj,i:number,a:Obj[])=>a.findIndex(y=>y.name===x.name)===i).map((x:Obj)=><button key={x.id} className="food-result" onClick={()=>exercise({...x,id:undefined,day:idx})}><span><b>{x.name}</b><small>{d.groups[x.day]} · {x.sets} séries</small></span><Plus/></button>)}</div>)}>Biblioteca</button>
+                <button onClick={openLibrary}><Dumbbell/> Biblioteca</button>
                 <button onClick={()=>edit("Duplicar ficha",{day:["Destino",days]}, {day:(idx+1)%7},v=>{const dest=Number(v.day);if(dest===idx){E("Escolha um dia diferente.");return;}update({ex:[...d.ex,...ex.map(x=>({...x,id:uid(),day:dest}))],groups:d.groups.map((g:string,i:number)=>i===dest?d.groups[idx]:g)})})}>Duplicar ficha</button>
                 <button
                   onClick={() =>
@@ -1016,7 +1021,7 @@ export default function Platform({ seed }: { seed: any }) {
                             },
                             o || {
                               reps:
-                                parseInt(x.reps.split(",")[i] || x.reps) || "",
+                                parseInt(String(x.reps).split(",")[i] || String(x.reps)) || "",
                               kg: Number(x.kg) || "",
                             },
                             (v) => {
@@ -1032,7 +1037,7 @@ export default function Platform({ seed }: { seed: any }) {
                         {o ? (
                           <>
                             <Check />
-                            {o.reps} × {o.kg || "—"} kg
+                            {o.reps} × {o.kg ?? "—"} kg
                           </>
                         ) : (
                           "Série " + (i + 1)
@@ -1234,7 +1239,9 @@ export default function Platform({ seed }: { seed: any }) {
                   Abra um perfil para editar a ficha e as refeições nas abas
                   correspondentes.
                 </p>
-                {store.profiles.map((m: Obj) => (
+                <div className="management-stats">{Object.entries(statusNames).map(([key,label])=><button key={key} className={clientStatus===key?"ok":""} onClick={()=>setClientStatus(clientStatus===key?"todos":key)}><b>{(store.consultations||[]).filter((c:Obj)=>c.status===key).length}</b><small>{label}</small></button>)}</div>
+                <div className="row client-filter"><input aria-label="Buscar aluno ou profissional" placeholder="Buscar aluno ou profissional…" value={clientQuery} onChange={e=>setClientQuery(e.target.value)}/><select aria-label="Filtrar situação" value={clientStatus} onChange={e=>setClientStatus(e.target.value)}><option value="todos">Todas as situações</option>{Object.entries(statusNames).map(([k,v])=><option value={k} key={k}>{v}</option>)}</select></div>
+                {store.profiles.filter((m:Obj)=>{const c=store.consultations?.find((c:Obj)=>c.student_id===m.id);return (clientStatus==="todos"||c?.status===clientStatus)&&(String(c?.intake?.nome||m.label)+" "+m.label).toLocaleLowerCase("pt-BR").includes(clientQuery.toLocaleLowerCase("pt-BR").trim())}).map((m: Obj) => (
                   <article key={m.id}>
                     <b>{store.consultations?.find((c:Obj)=>c.student_id===m.id)?.intake?.nome||m.label}</b>
                     {store.consultations?.filter((c:Obj)=>c.student_id===m.id).map((c:Obj)=><div key={c.student_id}><RequestDetails request={c}/>{admin&&<label>Estado da consultoria<select value={c.status} onChange={e=>{const status=e.target.value;if(status==="active"&&!confirm("Confirma a contratação e a publicação do plano para este aluno?"))return;run(async()=>{const row=await mutate({action:"status",id:c.student_id,status});await commit({...store,consultations:store.consultations.map((x:Obj)=>x.student_id===c.student_id?row:x)})})}}>{Object.entries(statusNames).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>}</div>)}

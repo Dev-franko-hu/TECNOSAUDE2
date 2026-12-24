@@ -41,7 +41,7 @@
     const radio=opts.querySelector('input[value="'+p.id+'"]');radio.checked=true;
   }
   function summary(){
-    const dl=$("#summary");dl.replaceChildren();
+    const dl=$("#summary");dl.replaceChildren();$("#continue-portal").href=hostedPortal+"?plano="+encodeURIComponent(selected.id);
     for(const [label,value] of [["Plano",selected.name],["Valor",money(selected.price)+"/mês"],["Nome",name.value.trim()],["Assunto",interest.value]]){const row=node("div");row.append(node("dt",label),node("dd",value));dl.append(row);}
   }
   function show(n,focus=true){

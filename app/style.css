@@ -595,3 +595,17 @@ button:focus-visible,a:focus-visible{outline:2px solid #ff969d;outline-offset:3p
 .intake-line{display:grid;gap:3px;padding:7px 0;border-bottom:1px solid #343438;overflow-wrap:anywhere}.intake-line span{color:#bbb}
 .consult-status{padding:12px 16px;background:#1b1b21;border-radius:12px;margin:12px 0}
 @media(max-width:600px){.intake-fields{grid-template-columns:1fr}}
+/* Preview: searchable exercise library and compact coaching overview */
+.exercise-library {display:grid;gap:12px}
+.exercise-library .search-label{display:flex;gap:9px;align-items:center;background:#141416;padding:8px;border-radius:9px;border:1px solid #363638}
+.exercise-library .search-label input{border:0;background:transparent;width:100%}
+.exercise-library .food-result{align-items:center;gap:12px}
+.exercise-library .exercise-avatar{display:grid;place-items:center;width:38px;height:38px;border:1px solid #4f2527;background:#2a1819;color:#ef646a;border-radius:9px;flex:none}
+.exercise-library .exercise-avatar svg{width:18px;height:18px}
+.management-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.management-stats button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#141416;border-color:#37373a;padding:10px}
+.management-stats button b{font-size:22px;color:var(--red)}
+.management-stats button small{font-size:10px;line-height:1.35}
+.client-filter{gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.client-filter input,.client-filter select{flex:1;min-width:110px}
+@media(max-width:420px){.client-filter{display:grid}.exercise-library .row{flex-wrap:wrap}.exercise-library .row select{flex:1;min-width:100px}}

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+const out=await build({entryPoints:['app/lib/intake.ts'],bundle:true,platform:'node',format:'esm',write:false});
+const {parseIntake,consentVersion}=await import('data:text/javascript;base64,'+Buffer.from(out.outputFiles[0].text).toString('base64'));
+const fake={nome:'Pessoa fictícia',whatsapp:'00000000000',objetivo:'teste',nivel:'teste',refeicoes:'teste'};
+assert.equal(parseIntake(fake,'treino',null),null);
+assert.equal(parseIntake({...fake,extra:'não permitido'},'treino',consentVersion),null);
+assert.equal(parseIntake({...fake,whatsapp:'abc'},'treino',consentVersion),null);
+assert.equal(parseIntake({...fake,nome:'x'},'treino',consentVersion),null);
+const result=parseIntake(fake,'treino',consentVersion);assert.equal(result.refeicoes,undefined);assert.equal(result.consentVersion,consentVersion);
+assert.ok(parseIntake({...fake,nivel:''},'dieta',consentVersion));assert.equal(parseIntake({...fake,nivel:''},'treino',consentVersion),null);
+console.log('OK anamnese: consentimento, tipos, limites, campos permitidos e minimização por plano.');
