@@ -29,3 +29,6 @@ A nova vitrine é estática e não depende de Neon, login, coleta de anamnese ou
 - A integração Neon precisa de verificação de autenticação, isolamento/auditoria e aprovação. Vercel Preview não é publicação definitiva; não envie a branch principal antes dos testes e configuração de produção.
 
 Teste funcional da vitrine (DOM simulado): npm install --no-save jsdom; node test-vitrine.cjs. Testa os três planos, validação, retorno, aceite e destino WhatsApp simulado. Não substitui inspeção visual e teste em aparelho real.
+
+## Publicação oficial e ativação do RITMO
+O site público pode funcionar sem banco. Em produção na Vercel, o RITMO e as APIs ficam fechados até que DATABASE_URL e NEON_AUTH_BASE_URL apontem para o endpoint de produção do projeto Neon (ep-quiet-unit-b6sl0j6a), NEON_AUTH_COOKIE_SECRET tenha pelo menos 32 caracteres e RITMO_PRODUCTION_READY=1 seja definido somente em Production. Esta trava evita usar a branch de prévia para registros reais; se o endpoint de produção for alterado legitimamente, revise app/lib/production.ts. Não habilite antes de verificar cadastro, autenticação, SMTP/recuperação, permissões, privacidade e proteção dos dados. A branch Neon production recebeu as migrations em 24/12/2026; nenhuma ficha de preview foi copiada. A vitrine continua acessível durante a configuração.
