@@ -1,266 +1,41 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Tecnosaude — consultoria fitness personalizada para sua rotina e seu objetivo." />
-  <title>Tecnosaude | Seu objetivo. Nossa estratégia.</title>
-  <link rel="stylesheet" href="/site/styles.css" />
-  <style>
-    #planos .plans {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-      margin-top: 28px;
-      align-items: stretch;
-    }
-
-    #planos .plan {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 18px;
-      min-height: 100%;
-      padding: 30px 22px 22px;
-      background: rgba(17, 21, 22, 0.94);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 18px;
-      box-shadow: 0 15px 32px rgba(0,0,0,0.14);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      overflow: hidden;
-    }
-
-    #planos .plan:hover {
-      transform: translateY(-4px);
-      border-color: rgba(183, 243, 74, 0.34);
-      box-shadow: 0 18px 38px rgba(0,0,0,0.18);
-    }
-
-    #planos .plan-top {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.66rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #9da8a3;
-      font-weight: 700;
-    }
-
-    #planos .plan h3 {
-      margin: 0;
-      font-size: clamp(2rem, 2vw, 2.5rem);
-      letter-spacing: -0.06em;
-      line-height: 1.1;
-      color: #f5f7f2;
-    }
-
-    #planos .plan-price {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 8px;
-      font-size: clamp(2.2rem, 2vw, 2.9rem);
-      font-weight: 800;
-      letter-spacing: -0.07em;
-      line-height: 1;
-      color: #f5f7f2;
-    }
-
-    #planos .plan-price small {
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #9da8a3;
-      font-weight: 700;
-    }
-
-    #planos .plan-description {
-      margin: 0;
-      color: #dfe7e3;
-      font-size: 1rem;
-      line-height: 1.7;
-      min-height: 72px;
-    }
-
-    #planos .plan-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      width: 100%;
-      display: grid;
-      gap: 10px;
-    }
-
-    #planos .plan-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: #dfe7e3;
-    }
-
-    #planos .plan-list li::before {
-      content: "✓";
-      color: #b7f34a;
-      font-weight: 800;
-      margin-top: 1px;
-    }
-
-    #planos .plan .button,
-    #planos .plan a.button {
-      width: 100%;
-      justify-content: center;
-      margin-top: 10px;
-      padding: 14px 18px;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    #planos .plan-featured {
-      background: linear-gradient(180deg, rgba(183,243,74,0.08), rgba(17,21,22,0.96));
-      border-color: rgba(183,243,74,0.35);
-      box-shadow: 0 20px 42px rgba(183,243,74,0.08);
-    }
-
-    #planos .plan-featured .badge {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(183,243,74,0.14);
-      border: 1px solid rgba(183,243,74,0.32);
-      color: #dfffb2;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    #planos .plan-featured .button,
-    #planos .plan-featured a.button {
-      background: #b7f34a;
-      color: #101515;
-      border-color: rgba(183,243,74,0.5);
-    }
-
-    #planos .pricing-note {
-      margin-top: 18px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding-top: 18px;
-      text-align: center;
-      color: #b8c2bd;
-      font-size: 0.88rem;
-      letter-spacing: 0.04em;
-    }
-
-    #planos .pricing-note strong {
-      color: #f5f7f2;
-      font-weight: 700;
-    }
-
-    @media (max-width: 900px) {
-      #planos .plans {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Consultoria TecnoSaúde: treino personalizado, planejamento alimentar e acompanhamento pelo RITMO. Compare os planos e converse com a equipe.">
+<meta property="og:title" content="TecnoSaúde | Treine com direção">
+<meta property="og:description" content="Consultoria fitness. Treino, alimentação e acompanhamento em um só lugar.">
+<meta property="og:type" content="website">
+<title>TecnoSaúde — Treine com direção.</title>
+<link rel="stylesheet" href="/site/styles.css">
+<script defer src="/site/config.js"></script><script defer src="/site/script.js"></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="#inicio">TECNO<span>SAUDE</span></a>
-      <nav><a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a><a href="#formulario">Começar</a></nav>
-      <a class="button button-small" href="/ritmo">ÁREA DO ALUNO · RITMO</a>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="inicio">
-      <div class="wrap hero-grid">
-        <div class="hero-copy reveal">
-          <p class="kicker">CONSULTORIA FITNESS PERSONALIZADA</p>
-          <h1>SEU OBJETIVO.<br /><em>NOSSA ESTRATÉGIA.</em></h1>
-          <p class="lead">Um planejamento pensado para você, sua rotina e seu objetivo. Chega de treinar sem direção ou seguir uma dieta que não se encaixa na sua realidade.</p>
-          <div class="actions"><a class="button" href="#planos">QUERO COMEÇAR <span>→</span></a><a class="text-link" href="#como-funciona">Entenda como funciona ↓</a></div>
-          <p class="quote">“A evolução começa quando você decide levar seu objetivo a sério.”</p>
-        </div>
-        <div class="hero-art reveal delay-1" aria-hidden="true"><div class="art-ring"></div><div class="art-number">01</div><div class="art-label">FOCO<br />CONSTÂNCIA<br />EVOLUÇÃO</div></div>
-      </div>
-    </section>
-
-    <section class="section" id="como-funciona">
-      <div class="wrap"><div class="section-head reveal"><p class="kicker">O PROCESSO</p><h2>Simples para você.<br /><em>Estratégico para evoluir.</em></h2><p>Você entra com a dedicação. A tecnologia entra com a estratégia. Juntos, você e a Tecnosaude constroem um caminho de evolução consistente.</p></div>
-        <div class="steps"><article class="step reveal"><b>01</b><h3>Escolha seu plano</h3><p>Treino, Dieta ou Treino + Dieta.</p></article><article class="step reveal delay-1"><b>02</b><h3>Conte seus dados</h3><p>Metas, rotina, restrições e contexto.</p></article><article class="step reveal delay-2"><b>03</b><h3>Receba sua estratégia</h3><p>Orientações claras para evoluir de forma realista.</p></article></div>
-      </div>
-    </section>
-
-    <section class="statement"><div class="wrap"><p>Seu objetivo merece mais do que um treino aleatório.</p></div></section>
-
-    <section class="section" id="planos">
-      <div class="wrap"><div class="section-head reveal"><p class="kicker">ESCOLHA SUA ESTRATÉGIA</p><h2>Consultoria pensada<br /><em>para o seu resultado.</em></h2></div>
-        <div class="plans">
-          <article class="plan reveal" data-card="Treino">
-            <div class="plan-top"><span>01</span><span>Treino</span></div>
-            <h3>Treino</h3>
-            <div class="plan-price"><span>R$ 95</span><small>/mês</small></div>
-            <p class="plan-description">Planejamento de treinamento individualizado para evolução com direção e consistência.</p>
-            <ul class="plan-list">
-              <li>Exercícios personalizados conforme o objetivo.</li>
-              <li>Organização de séries, repetições e progressão.</li>
-              <li>Atualizações periódicas para manter o avanço.</li>
-            </ul>
-            <a class="button choose-plan" href="/ritmo?plano=treino">Quero esse plano</a>
-          </article>
-
-          <article class="plan reveal delay-1" data-card="Dieta">
-            <div class="plan-top"><span>02</span><span>Dieta</span></div>
-            <h3>Dieta</h3>
-            <div class="plan-price"><span>R$ 95</span><small>/mês</small></div>
-            <p class="plan-description">Planejamento alimentar individualizado para adaptar sua rotina ao seu objetivo.</p>
-            <ul class="plan-list">
-              <li>Alimentação adaptada ao seu cotidiano.</li>
-              <li>Opções de substituição de alimentos.</li>
-              <li>Ajustes conforme sua evolução e rotina.</li>
-            </ul>
-            <a class="button choose-plan" href="/ritmo?plano=dieta">Quero esse plano</a>
-          </article>
-
-          <article class="plan plan-featured reveal delay-2" data-card="Dieta + Treino">
-            <span class="badge">MELHOR CUSTO-BENEFÍCIO</span>
-            <div class="plan-top"><span>03</span><span>Dieta + Treino</span></div>
-            <h3>Dieta + Treino</h3>
-            <div class="plan-price"><span>R$ 180</span><small>/mês</small></div>
-            <p class="plan-description">A solução completa para quem busca desempenho, estética e consistência com suporte contínuo.</p>
-            <ul class="plan-list">
-              <li>Treino e dieta personalizados.</li>
-              <li>Acompanhamento contínuo e revisões semanais.</li>
-              <li>Atualizações conforme sua evolução.</li>
-            </ul>
-            <a class="button choose-plan" href="/ritmo?plano=completo">Quero esse plano</a>
-          </article>
-        </div>
-
-        <div class="pricing-note reveal">
-          <p>Contratação individual dos serviços: <strong>R$ 190/mês</strong> | Plano combinado: <strong>R$ 180/mês</strong></p>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="form-section" id="formulario"><div class="wrap"><div class="section-head reveal"><p class="kicker">ÁREA DO ALUNO</p><h2>Seu acompanhamento, <em>no RITMO.</em></h2><p>Crie a sua conta, solicite a consultoria e preencha a ficha em uma área protegida. Após confirmação e preparo pelo profissional, acompanhe seu plano, registros e evolução.</p><div class="actions"><a class="button" href="/ritmo">ACESSAR RITMO</a><a class="text-link" href="https://wa.me/5511966205035" target="_blank" rel="noreferrer">Falar com a consultoria</a></div></div></div></section>
-  </main>
-  <footer><div class="wrap footer-content"><strong>TECNO<span>SAUDE</span></strong><span>Seu objetivo. Nossa estratégia.</span></div></footer>
-  <script src="/site/script.js"></script>
-</body>
-</html>
-
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="header"><div class="container nav">
+<a class="brand" href="#inicio" aria-label="TecnoSaúde, início"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TECNO<span class="accent">SAÚDE</span><small>CONSULTORIA FITNESS</small></span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+<nav id="navigation" aria-label="Principal"><a href="#consultoria">Consultoria</a><a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a></nav>
+<a class="portal-link btn outline" data-portal href="https://tecno-saude.vercel.app/ritmo"><span class="signal" aria-hidden="true"></span> Área do aluno <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="conteudo">
+<section class="hero" id="inicio"><div class="hero-image" role="img" aria-label="Halteres e equipamentos de musculação em uma academia"></div><div class="container hero-inner">
+<div class="hero-copy"><p class="eyebrow"><span></span> TREINO. ALIMENTAÇÃO. EVOLUÇÃO.</p><h1>EVOLUA COM<br> <em>ESTRATÉGIA.</em></h1><p class="lead">O próximo nível começa com um plano. Consultoria fitness pensada para sua rotina, com treino, alimentação e acompanhamento em um só lugar.</p><div class="hero-actions"><a class="btn primary" href="#planos">Escolher meu plano <span aria-hidden="true">↗</span></a><a class="btn subtle" href="#como-funciona">Entenda como funciona <span aria-hidden="true">↓</span></a></div>
+<div class="hero-bottom"><span>CONSULTORIA INDIVIDUALIZADA</span><span>ACOMPANHAMENTO DIGITAL</span></div></div>
+<aside class="hero-card"><div class="mini-brand"><span class="signal"></span> RITMO <span>ÁREA DO ALUNO</span></div><div class="hero-card-line"></div><p>Seu plano.<br>Seu progresso.</p><div class="hero-tags"><span>Treinos</span><span>Alimentação</span><span>Evolução</span></div><a data-portal href="https://tecno-saude.vercel.app/ritmo">Conheça o RITMO <span aria-hidden="true">↗</span></a></aside></div></section>
+<section class="strip" aria-label="Diferenciais"><div class="container strip-grid"><div><span class="strip-icon" aria-hidden="true">＋</span> <span>Treino personalizado</span></div><div><span class="strip-icon" aria-hidden="true">◈</span><span>Orientação alimentar</span></div><div><span class="strip-icon" aria-hidden="true">↗</span><span>Registro de evolução</span></div></div></section>
+<section class="section" id="consultoria"><div class="container split"><div><p class="eyebrow"><span></span> A CONSULTORIA</p><h2>NÃO É SOBRE<br> <em>IMPROVISAR.</em></h2><p class="section-lead">É sobre ter clareza para executar. Organize sua rotina de treino e alimentação com a orientação de profissionais responsáveis pelo serviço escolhido.</p><a class="text-link" href="#planos">Veja o plano ideal para você <span aria-hidden="true">↗</span></a></div><div class="feature-grid"><article><span class="feature-icon" aria-hidden="true">01 /</span><h3>Planejamento</h3><p>Estratégia individualizada e estruturada conforme o serviço contratado.</p></article><article><span class="feature-icon" aria-hidden="true">02 /</span><h3>Rotina</h3><p>Treino e alimentação organizados de acordo com o contexto de cada aluno.</p></article><article><span class="feature-icon" aria-hidden="true">03 /</span><h3>Acompanhamento</h3><p>Registre sua evolução e acompanhe as orientações pelo RITMO.</p></article><article><span class="feature-icon" aria-hidden="true">04 /</span><h3>Clareza</h3><p>Entenda o que está contratando antes de iniciar o atendimento.</p></article></div></div></section>
+<section class="section dark" id="como-funciona"><div class="container"><div class="section-heading"><div><p class="eyebrow"><span></span> COMO FUNCIONA</p><h2>DO PLANO À <em>PRÁTICA.</em></h2></div><p>Um processo simples, do primeiro contato ao acompanhamento.</p></div><div class="steps"><article><b>01</b><h3>Escolha o plano</h3><p>Compare os serviços e selecione o que faz sentido para você.</p></article><article><b>02</b><h3>Fale com a equipe</h3><p>Revise sua solicitação e confirme condições diretamente pelo WhatsApp.</p></article><article><b>03</b><h3>Receba seu plano</h3><p>Após confirmação e preparo, acesse o RITMO para acompanhar as orientações.</p></article></div></div></section>
+<section class="section pricing" id="planos"><div class="container"><div class="section-heading"><div><p class="eyebrow"><span></span> PLANOS MENSAIS</p><h2>ESCOLHA O SEU <em>RITMO.</em></h2></div><p>Preços transparentes. Selecione sua estratégia de acompanhamento.</p></div><div class="plans" id="plan-cards"></div><noscript><p>Treino: R$ 95/mês · Dieta: R$ 95/mês · Treino + Dieta: R$ 180/mês. <a href="https://wa.me/5511966205035">Fale pelo WhatsApp</a>.</p></noscript><p class="plan-note">O combinado economiza R$ 10/mês em relação aos dois planos contratados separadamente. Contratação confirmada pela equipe, sem cobrança automática neste site.</p></div></section>
+<section class="section dark" id="contratar"><div class="container conversion"><div class="conversion-copy"><p class="eyebrow"><span></span> COMEÇAR É SIMPLES</p><h2>SEU PRÓXIMO<br><em>PASSO.</em></h2><p class="section-lead">Escolha seu plano, confira o resumo e inicie o atendimento. Você não precisa criar uma conta para conhecer a consultoria.</p><p class="privacy-note">Sem informações de saúde neste formulário. A avaliação individual é realizada em ambiente privado, quando necessária.</p><a class="text-link" data-portal href="https://tecno-saude.vercel.app/ritmo">Já sou aluno · entrar no RITMO ↗</a></div><div class="wizard" id="wizard"><div class="wizard-head"><span id="step-counter">Etapa 1 de 3</span><span id="progress-label">Escolha do plano</span></div><div id="progress" class="progress" role="progressbar" aria-label="Progresso da contratação" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><i></i></div>
+<form id="contract-form" novalidate autocomplete="off"><section class="wizard-step" data-step="1"><h3 tabindex="-1">Qual plano você procura?</h3><p>Selecione uma opção para continuar.</p><fieldset id="plan-options"><legend class="sr-only">Plano mensal</legend></fieldset></section>
+<section class="wizard-step" data-step="2" hidden><h3 tabindex="-1">Vamos conhecer você.</h3><p>Apenas informações de atendimento.</p><label for="name">Como podemos chamar você?</label><input id="name" name="name" autocomplete="given-name" maxlength="60" required placeholder="Seu nome"><label for="interest">O que você quer conversar?</label><select id="interest" name="interest" required><option value="">Selecione uma opção</option></select><p class="field-note">Não inclua informações médicas, medidas, restrições ou histórico de saúde.</p></section>
+<section class="wizard-step" data-step="3" hidden><h3 tabindex="-1">Confira sua solicitação.</h3><p>O atendimento será iniciado no WhatsApp oficial, sem pagamento automático.</p><dl id="summary" class="summary"></dl><label class="consent"><input type="checkbox" id="agreed" required> <span>Concordo em compartilhar meu nome, plano e assunto de atendimento pelo WhatsApp, conforme a <a href="#privacidade">política de privacidade</a>.</span></label><p class="field-note">Você pode conferir e editar a mensagem antes de enviá-la no WhatsApp.</p></section><p id="form-error" role="alert" class="error" hidden></p><div class="wizard-actions"><button id="back" type="button" class="btn outline" hidden>Voltar</button><button id="next" class="btn primary" type="submit">Continuar <span aria-hidden="true">→</span></button></div></form></div></div></section>
+<section class="section" id="equipe"><div class="container split team"><div><p class="eyebrow"><span></span> PROFISSIONAIS E RESULTADOS</p><h2>CONFIANÇA ANTES<br> <em>DO COMPROMISSO.</em></h2><p class="section-lead">Conheça o responsável pelo seu acompanhamento e confirme suas credenciais diretamente com a consultoria antes de contratar.</p><a class="btn outline" data-whatsapp href="https://wa.me/5511966205035">Conversar com a equipe ↗</a></div><div class="team-panel"><div id="professionals"><h3>Responsabilidade profissional</h3><p>Planejamentos individualizados devem ser elaborados por profissionais habilitados para o serviço.</p></div><div id="testimonials"><h3>Resultados reais</h3><p>Não publicamos depoimentos ou imagens de evolução sem autorização. Resultados individuais podem variar.</p></div></div></div></section>
+<section class="section dark" id="faq"><div class="container faq-grid"><div><p class="eyebrow"><span></span> DÚVIDAS FREQUENTES</p><h2>PERGUNTE.<br><em>DEPOIS DECIDA.</em></h2><p>Não encontrou sua resposta? <a data-whatsapp class="text-link" href="https://wa.me/5511966205035">Fale com a equipe ↗</a></p></div><div class="faq-list"><details><summary>Preciso me cadastrar para ver os planos?</summary><p>Não. O site é aberto e você pode comparar os serviços antes de informar qualquer dado.</p></details><details><summary>Como funciona o pagamento e a contratação?</summary><p>Você inicia o atendimento pelo WhatsApp. A equipe confirma as condições e a forma de pagamento. O site não realiza cobrança automática.</p></details><details><summary>Como recebo meu planejamento?</summary><p>O RITMO é a área privada destinada ao acompanhamento. Após confirmação da contratação e preparação pelo profissional, a equipe libera o acesso ao plano.</p></details><details><summary>Qual é a diferença entre os planos?</summary><p>Treino inclui planejamento de exercícios; Dieta inclui planejamento alimentar por profissional habilitado. O combinado integra ambos.</p></details><details><summary>Como funcionam as revisões e o cancelamento?</summary><p>Confirme a frequência das revisões, os prazos e as condições de cancelamento com a equipe antes de efetivar a contratação.</p></details></div></div></section>
+<section class="section contact" id="contato"><div class="container contact-inner"><div><p class="eyebrow"><span></span> FALE CONOSCO</p><h2>PRONTO PARA<br><em>COMEÇAR?</em></h2><p>Converse com a equipe e tire suas dúvidas sobre os planos.</p></div><a class="btn primary" data-whatsapp href="https://wa.me/5511966205035">Falar no WhatsApp ↗</a><div id="socials" class="socials" hidden></div></div></section>
+</main><footer><div class="container footer-grid"><a class="brand" href="#inicio"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TECNO<span class="accent">SAÚDE</span><small>CONSULTORIA FITNESS</small></span></a><div class="footer-links"><a href="#privacidade">Privacidade</a><a href="#condicoes">Condições</a><a data-portal href="https://tecno-saude.vercel.app/ritmo">Área do aluno</a><a href="#contato">Contato</a></div></div><div class="container legal"><details id="privacidade"><summary>Política de privacidade</summary><p>O formulário público usa nome, plano e assunto exclusivamente para preparar uma mensagem que você pode enviar pelo WhatsApp. Não grava esses campos no navegador nem no banco. O WhatsApp é um serviço externo com política própria. Informações de saúde não devem ser enviadas neste formulário; o portal RITMO é destinado ao atendimento privado. Para solicitar informações, correção ou exclusão dos seus dados, entre em contato com a consultoria pelo canal oficial.</p></details><details id="condicoes"><summary>Condições de contratação</summary><p>Os valores divulgados são mensais. O envio da solicitação não efetiva cobrança nem confirma contratação. Antes de contratar, confirme com a equipe o responsável pelo serviço, o escopo, os prazos, a forma de pagamento, a renovação, as revisões e as condições de cancelamento. Não há garantia de resultados individuais.</p></details><p>© TecnoSaúde. Consultoria fitness.</p></div></footer>
+<a class="float-whatsapp" data-whatsapp href="https://wa.me/5511966205035" aria-label="Falar no WhatsApp"><span aria-hidden="true">⌕</span><span>WhatsApp</span></a>
+</body></html>
