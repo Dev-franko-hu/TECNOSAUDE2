@@ -3,7 +3,7 @@ import React, { useState as state, useEffect as effect } from "react";
 import { ConsultationGate, RequestDetails, planNames, statusNames } from "./consultation";
 import { FoodPicker, MealDiary } from "./nutrition";
 import { foodCatalog, nutrients, mealGroups, fmt, known, total as nutritionTotal, Food } from "./lib/nutrition";
-import { createClient } from "@supabase/supabase-js";
+import {authClient,mutate,photos as listPhotos,uploadPhoto,deletePhoto} from "./lib/neon-client";
 import {
   LayoutDashboard,
   Dumbbell,
@@ -31,9 +31,6 @@ import {
   Trophy,
 } from "lucide-react";
 type Obj = Record<string, any>;
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL,
-  key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-const db = url && key ? createClient(url, key) : null;
 const days = [
   "Segunda",
   "Terça",
@@ -200,6 +197,7 @@ export default function Platform({ seed }: { seed: any }) {
     [photos, F] = state<Obj[]>([]),
     [login, G] = state(false),
     [recovery, setRecovery] = state(false),
+    [recoveryEmail,setRecoveryEmail] = state(""),
     [selectedPlan,setSelectedPlan] = state("");
   const local = !!seed;
   async function run(fn: () => Promise<any>) {
@@ -226,15 +224,10 @@ export default function Platform({ seed }: { seed: any }) {
       W(data.uid);
       return;
     }
-    if (!db) throw Error("Configure o Supabase para acessar a plataforma.");
-    const token = (await db.auth.getSession()).data.session?.access_token;
-    if (!token) {
-      G(true);
-      return;
-    }
-    const res = await fetch("/api/painel", {
-      headers: { Authorization: "Bearer " + token },
-    });
+    const session=await authClient.getSession({query:{}});
+    if(session.error)throw Error("Não foi possível consultar a sessão.");
+    if(!session.data?.user){G(true);return;}
+    const res=await fetch("/api/painel",{cache:"no-store"});
     if (!res.ok)
       throw Error(
         "Sessão ou banco indisponível. Verifique a configuração e entre novamente.",
@@ -246,13 +239,7 @@ export default function Platform({ seed }: { seed: any }) {
   }
   effect(() => {
     setSelectedPlan(new URLSearchParams(location.search).get("plano")||"");
-    if (local || !db) { run(load); return; }
-    const sub = db.auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") { setRecovery(true); G(true); S(undefined); }
-    });
-    if (location.hash.includes("type=recovery")) { setRecovery(true); G(true); }
-    else run(load);
-    return () => sub.data.subscription.unsubscribe();
+    run(load);
   }, []);
   effect(() => {
     if (!until) return;
@@ -266,24 +253,9 @@ export default function Platform({ seed }: { seed: any }) {
     return () => clearInterval(id);
   }, [until]);
   effect(() => {
-    if (tab !== 3 || !store || who !== store.uid || local || !db) return;
-    const bucket = db.storage.from("ritmo-private");
+    if (tab !== 3 || !store || who !== store.uid || local) return;
     let live = true;
-    bucket
-      .list(who, { limit: 1000 })
-      .then(async ({ data, error }) => {
-        if (error) throw error;
-        const files = await Promise.all(
-          (data || []).map(async (f) => {
-            const path = who + "/" + f.name;
-            const res = await bucket.createSignedUrl(path, 900);
-            if (res.error) throw res.error;
-            return { path, src: res.data.signedUrl };
-          }),
-        );
-        if (live) F(files);
-      })
-      .catch(() => E("Falha ao carregar fotos."));
+    listPhotos().then(files=>{if(live)F(files)}).catch(()=>E("Falha ao carregar fotos."));
     return () => {
       live = false;
     };
@@ -315,7 +287,7 @@ export default function Platform({ seed }: { seed: any }) {
                 ? "Acesso indisponível"
                 : "Carregando…"}
           </h2>
-          {recovery ? <form onSubmit={e=>{e.preventDefault(); const password=String(new FormData(e.currentTarget).get("password"));run(async()=>{const r=await db!.auth.updateUser({password});if(r.error)throw r.error;setRecovery(false);window.history.replaceState(null,"",location.pathname);await load()})}}><label>Nova senha<input required type="password" minLength={8} name="password" autoComplete="new-password"/></label><button className="primary">Atualizar senha</button></form> : login && (
+          {recovery ? <form onSubmit={e=>{e.preventDefault();const fd=new FormData(e.currentTarget);run(async()=>{const r=await authClient.emailOtp.resetPassword({email:recoveryEmail,otp:String(fd.get("otp")),password:String(fd.get("password"))});if(r.error)throw Error(r.error.message||"Código inválido.");setRecovery(false);E("Senha atualizada. Entre novamente.")})}}><label>Código recebido por e-mail<input name="otp" required autoComplete="one-time-code"/></label><label>Nova senha<input required type="password" minLength={8} name="password" autoComplete="new-password"/></label><button className="primary">Atualizar senha</button><button type="button" onClick={()=>setRecovery(false)}>Voltar</button></form> : login && (
             <>
               <form
                 onSubmit={(e) => {
@@ -328,10 +300,10 @@ export default function Platform({ seed }: { seed: any }) {
                     };
                     const res =
                       (e.nativeEvent as SubmitEvent).submitter?.id === "new"
-                        ? await db!.auth.signUp({...creds,options:{emailRedirectTo:location.origin+"/ritmo"+(selectedPlan?"?plano="+encodeURIComponent(selectedPlan):"")}})
-                        : await db!.auth.signInWithPassword(creds);
-                    if (res.error) throw res.error;
-                    if (!res.data.session) {
+                        ? await authClient.signUp.email({...creds,name:creds.email.split("@")[0]})
+                        : await authClient.signIn.email(creds);
+                    if (res.error) throw Error(res.error.message||"Não foi possível entrar.");
+                    if (!res.data?.user) {
                       E("Confira seu e-mail para confirmar o cadastro.");
                       return;
                     }
@@ -356,7 +328,7 @@ export default function Platform({ seed }: { seed: any }) {
                   Entrar
                 </button>
                 <button id="new">Criar conta</button>
-                <button type="button" onClick={e=>{const email=e.currentTarget.form?.querySelector<HTMLInputElement>('input[name="email"]');if(!email?.reportValidity())return;run(async()=>{const r=await db!.auth.resetPasswordForEmail(email.value,{redirectTo:location.origin+"/ritmo"});if(r.error)throw r.error;E("Se a conta existir, você receberá o link de recuperação.")})}}>Esqueci a senha</button>
+                <button type="button" onClick={e=>{const email=e.currentTarget.form?.querySelector<HTMLInputElement>('input[name="email"]');if(!email?.reportValidity())return;run(async()=>{const r=await authClient.emailOtp.sendVerificationOtp({email:email.value,type:"forget-password"});if(r.error)throw Error(r.error.message||"Não foi possível enviar o código.");setRecoveryEmail(email.value);setRecovery(true);E("Se a conta existir, você receberá o código de recuperação.")})}}>Esqueci a senha</button>
               </form>
             </>
           )}
@@ -371,8 +343,8 @@ export default function Platform({ seed }: { seed: any }) {
   const me = store.profiles.find((x: Obj) => x.id === store.uid),
     user = store.profiles.find((x: Obj) => x.id === who),
     doc = store.docs.find((x: Obj) => x.id === who);
-  if(!me) return <main className="login"><h2>Perfil indisponível</h2><p>Entre novamente ou contate a equipe.</p><button onClick={()=>run(async()=>{await db?.auth.signOut();location.reload()})}>Sair</button></main>;
-  if(!local&&me.role==="aluno"&&myRequest?.status!=="active")return <ConsultationGate request={myRequest} selected={selectedPlan} busy={busy} error={err} refresh={()=>run(load)} logout={()=>run(async()=>{await db!.auth.signOut();location.reload()})} submit={(plan,intake)=>run(async()=>{const res=await db!.from("consultations").insert({student_id:store.uid,plan,intake});if(res.error)throw Error("Não foi possível enviar a solicitação. Confira os campos e tente novamente.");await load()})}/>;
+  if(!me) return <main className="login"><h2>Perfil indisponível</h2><p>Entre novamente ou contate a equipe.</p><button onClick={()=>run(async()=>{await authClient.signOut({});location.reload()})}>Sair</button></main>;
+  if(!local&&me.role==="aluno"&&myRequest?.status!=="active")return <ConsultationGate request={myRequest} selected={selectedPlan} busy={busy} error={err} refresh={()=>run(load)} logout={()=>run(async()=>{await authClient.signOut({});location.reload()})} submit={(plan,intake)=>run(async()=>{await mutate({action:"request",plan,intake});await load()})}/>;
   if(!doc||!user) return <main className="login"><h2>Plano indisponível</h2><button onClick={()=>run(load)}>Atualizar</button></main>;
   const activeRequest = store.consultations?.find((x:Obj)=>x.student_id===who);
   const canTrain = !activeRequest || activeRequest.plan!=="dieta";
@@ -419,17 +391,7 @@ export default function Platform({ seed }: { seed: any }) {
     run(async () => {
       const data = { ...doc.data, ...patch };
       if (!local) {
-        const res = await db!
-          .from("journals")
-          .update({ data, rev: doc.rev + 1 })
-          .eq("id", who)
-          .eq("rev", doc.rev)
-          .select("rev")
-          .single();
-        if (res.error)
-          throw Error(
-            "Não salvo. Confira a conexão e recarregue para sincronizar versões.",
-          );
+        await mutate({action:"journal",id:who,data,rev:doc.rev+1});
       }
       await commit({
         ...store,
@@ -532,7 +494,7 @@ export default function Platform({ seed }: { seed: any }) {
       {...x,mealIndex:mealGroups.indexOf(x.meal||"Adicionais")},
       (v) => list("food", { ...x, ...v,meal:mealGroups[Number(v.mealIndex)] }),
     );
-  const picker = (group="Adicionais",initial:Obj={}) => dialog("Registrar alimento",<FoodPicker initial={initial} group={group} custom={d.customFoods} favorites={d.favorites} local={local} token={async()=> (await db?.auth.getSession())?.data.session?.access_token} save={v=>list("food",v)}/>);
+  const picker = (group="Adicionais",initial:Obj={}) => dialog("Registrar alimento",<FoodPicker initial={initial} group={group} custom={d.customFoods} favorites={d.favorites} local={local} token={async()=>undefined} save={v=>list("food",v)}/>);
   const toggleFavorite=(id:string)=>update({favorites:d.favorites.includes(id)?d.favorites.filter((x:string)=>x!==id):[...d.favorites,id]});
   const diary=<MealDiary foods={foods} add={g=>picker(g)} edit={x=>x.foodRef?picker(x.meal,x):food(x)} remove={x=>list("food",x,"remove")} duplicate={x=>list("food",{...x,id:undefined})} favorites={d.favorites} toggle={toggleFavorite} templates={d.savedMeals} saveMeal={g=>edit("Salvar conjunto / receita",{name:"Nome da receita"}, {},v=>update({savedMeals:[...d.savedMeals,{id:uid(),name:v.name,group:g,items:foods.filter(x=>(x.meal||"Adicionais")===g)}]}))} applyMeal={(x,g)=>daily("food",[...foods,...x.items.map((f:Obj)=>({...f,id:uid(),meal:g}))])} deleteMeal={x=>{if(confirm("Excluir conjunto salvo?"))update({savedMeals:d.savedMeals.filter((t:Obj)=>t.id!==x.id)})}}/>;
   const customFood=(f?:Food)=>edit("Alimento personalizado — por 100 g",{name:"Nome",category:"Categoria",prep:"Preparação",description:"Identificação ou referência da fonte",source:"Fonte autorizada",...numbers([...nutrients])},f?{...f,...f.nutrients}:{},v=>{const item={id:f?.id||uid(),name:v.name,category:v.category,prep:v.prep,description:v.description,source:v.source,nutrients:Object.fromEntries(nutrients.map(k=>[k,known(v[k])?v[k]:null])),portions:[]};update({customFoods:[...d.customFoods.filter((x:Food)=>x.id!==item.id),item]})});
@@ -785,20 +747,13 @@ export default function Platform({ seed }: { seed: any }) {
         },
       });
     }
-    const res = await db!.storage.from("ritmo-private").upload(path, f);
-    if (res.error) throw res.error;
+    await uploadPhoto(path,f);
     S({ ...store });
   };
   function manage(x: Obj, patch: Obj) {
     run(async () => {
       if (!local) {
-        const res = await db!
-          .from("members")
-          .update(patch)
-          .eq("id", x.id)
-          .select()
-          .single();
-        if (res.error) throw res.error;
+        await mutate({action:"member",id:x.id,patch});
       }
       await commit({
         ...store,
@@ -834,7 +789,7 @@ export default function Platform({ seed }: { seed: any }) {
             <button
               onClick={() =>
                 run(async () => {
-                  await db!.auth.signOut();
+                  await authClient.signOut({});
                   location.reload();
                 })
               }
@@ -854,7 +809,7 @@ export default function Platform({ seed }: { seed: any }) {
                 title="Sair"
                 on={() =>
                   run(async () => {
-                    await db!.auth.signOut();
+                    await authClient.signOut({});
                     location.reload();
                   })
                 }
@@ -1254,10 +1209,7 @@ export default function Platform({ seed }: { seed: any }) {
                                   images: { ...store.images, [who]: imgs },
                                 });
                               } else {
-                                const res = await db!.storage
-                                  .from("ritmo-private")
-                                  .remove([path]);
-                                if (res.error) throw res.error;
+                                await deletePhoto(path);
                                 S({ ...store });
                               }
                             })
@@ -1285,7 +1237,7 @@ export default function Platform({ seed }: { seed: any }) {
                 {store.profiles.map((m: Obj) => (
                   <article key={m.id}>
                     <b>{store.consultations?.find((c:Obj)=>c.student_id===m.id)?.intake?.nome||m.label}</b>
-                    {store.consultations?.filter((c:Obj)=>c.student_id===m.id).map((c:Obj)=><div key={c.student_id}><RequestDetails request={c}/>{admin&&<label>Estado da consultoria<select value={c.status} onChange={e=>{const status=e.target.value;if(status==="active"&&!confirm("Confirma a contratação e a publicação do plano para este aluno?"))return;run(async()=>{const r=await db!.from("consultations").update({status}).eq("student_id",c.student_id).select().single();if(r.error)throw r.error;await commit({...store,consultations:store.consultations.map((x:Obj)=>x.student_id===c.student_id?r.data:x)})})}}>{Object.entries(statusNames).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>}</div>)}
+                    {store.consultations?.filter((c:Obj)=>c.student_id===m.id).map((c:Obj)=><div key={c.student_id}><RequestDetails request={c}/>{admin&&<label>Estado da consultoria<select value={c.status} onChange={e=>{const status=e.target.value;if(status==="active"&&!confirm("Confirma a contratação e a publicação do plano para este aluno?"))return;run(async()=>{const row=await mutate({action:"status",id:c.student_id,status});await commit({...store,consultations:store.consultations.map((x:Obj)=>x.student_id===c.student_id?row:x)})})}}>{Object.entries(statusNames).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>}</div>)}
                     <button onClick={() => changeUser(m.id)}>
                       Abrir perfil
                     </button>
@@ -1376,7 +1328,7 @@ export default function Platform({ seed }: { seed: any }) {
                 ) : (
                   <p>
                     Novas contas aparecem após cadastro. Exclusão de contas pelo
-                    Supabase Auth.
+                    Neon Auth.
                   </p>
                 )}
               </section>
@@ -1424,13 +1376,7 @@ export default function Platform({ seed }: { seed: any }) {
                         )
                           throw Error("Use uma URL HTTPS válida.");
                         if (!local) {
-                          const res = await db!
-                            .from("branding")
-                            .update({ data: v })
-                            .eq("id", 1)
-                            .select()
-                            .single();
-                          if (res.error) throw res.error;
+                          await mutate({action:"brand",data:v});
                         }
                         await commit({ ...store, brand: v });
                       })

@@ -1,11 +1,9 @@
-import { createClient } from "@supabase/supabase-js";
+import {viewer} from "../../lib/neon-server";
 import { nutrients, Food } from "../../lib/nutrition";
 const mapping:Record<string,number>={"kcal":1008,"Proteína (g)":1003,"Carboidratos (g)":1005,"Gordura (g)":1004,"Fibras (g)":1079,"Açúcares (g)":2000,"Sódio (mg)":1093};
 export async function GET(req:Request){
- const token=req.headers.get("authorization")?.match(/^Bearer (.+)$/)?.[1];
- const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,usda=process.env.USDA_API_KEY;
- if(!token||!url||!key)return Response.json({error:"Acesso autenticado necessário."},{status:401});
- const auth=createClient(url,key);const {data}=await auth.auth.getUser(token);if(!data.user)return Response.json({error:"Sessão inválida."},{status:401});
+ const usda=process.env.USDA_API_KEY;
+ try{if(!await viewer())return Response.json({error:"Sessão inválida."},{status:401});}catch{return Response.json({error:"Autenticação indisponível."},{status:503});}
  if(!usda)return Response.json({error:"Configure USDA_API_KEY no servidor."},{status:503});
  const q=new URL(req.url).searchParams.get("q")?.trim()||"";if(q.length<2||q.length>100)return Response.json({error:"Busca inválida."},{status:400});
  const barcode=/^\d{8,14}$/.test(q);

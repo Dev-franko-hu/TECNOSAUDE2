@@ -1,0 +1,9 @@
+CREATE SCHEMA IF NOT EXISTS ritmo;
+REVOKE ALL ON SCHEMA ritmo FROM PUBLIC;
+CREATE TABLE IF NOT EXISTS ritmo.members(id uuid PRIMARY KEY REFERENCES neon_auth."user"(id) ON DELETE CASCADE,label text NOT NULL,role text NOT NULL DEFAULT 'aluno' CHECK(role IN ('admin','profissional','aluno')),coach uuid REFERENCES ritmo.members(id) ON DELETE SET NULL);
+CREATE TABLE IF NOT EXISTS ritmo.journals(id uuid PRIMARY KEY REFERENCES ritmo.members(id) ON DELETE CASCADE,data jsonb NOT NULL DEFAULT '{}' CHECK(jsonb_typeof(data)='object' AND octet_length(data::text)<3000000),rev int NOT NULL DEFAULT 0 CHECK(rev>=0));
+CREATE TABLE IF NOT EXISTS ritmo.consultations(student_id uuid PRIMARY KEY REFERENCES ritmo.members(id) ON DELETE CASCADE,plan text NOT NULL CHECK(plan IN ('treino','dieta','completo')),status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','preparing','active','suspended')),intake jsonb NOT NULL CHECK(jsonb_typeof(intake)='object' AND octet_length(intake::text)<=16000 AND length(trim(coalesce(intake->>'nome',''))) BETWEEN 3 AND 500 AND length(trim(coalesce(intake->>'whatsapp',''))) BETWEEN 10 AND 500 AND length(trim(coalesce(intake->>'objetivo',''))) BETWEEN 1 AND 500),consent_at timestamptz NOT NULL DEFAULT now(),created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS ritmo.branding(id int PRIMARY KEY CHECK(id=1),data jsonb NOT NULL CHECK(jsonb_typeof(data)='object'));
+INSERT INTO ritmo.branding(id,data) VALUES(1,'{}') ON CONFLICT DO NOTHING;
+CREATE TABLE IF NOT EXISTS ritmo.photos(owner_id uuid NOT NULL REFERENCES ritmo.members(id) ON DELETE CASCADE,path text NOT NULL CHECK (length(path)<=200),mime text NOT NULL CHECK(mime IN ('image/jpeg','image/png','image/webp')),content bytea NOT NULL CHECK(octet_length(content) BETWEEN 1 AND 3145728),created_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(owner_id,path));
+REVOKE ALL ON ALL TABLES IN SCHEMA ritmo FROM PUBLIC;
