@@ -1,0 +1,394 @@
+[
+  {
+    "id": "169757",
+    "name": "Arroz branco",
+    "category": "Cereais",
+    "prep": "Cozido, sem sal, não enriquecido",
+    "description": "Rice, white, long-grain, regular, unenriched, cooked without salt",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 130,
+      "Proteína (g)": 2.69,
+      "Carboidratos (g)": 28.2,
+      "Gordura (g)": 0.28,
+      "Fibras (g)": 0.4,
+      "Açúcares (g)": 0.05,
+      "Sódio (mg)": 1.0
+    },
+    "portions": []
+  },
+  {
+    "id": "169704",
+    "name": "Arroz integral",
+    "category": "Cereais",
+    "prep": "Cozido",
+    "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 123,
+      "Proteína (g)": 2.74,
+      "Carboidratos (g)": 25.6,
+      "Gordura (g)": 0.97,
+      "Fibras (g)": 1.6,
+      "Açúcares (g)": 0.24,
+      "Sódio (mg)": 4.0
+    },
+    "portions": []
+  },
+  {
+    "id": "173735",
+    "name": "Feijão preto",
+    "category": "Leguminosas",
+    "prep": "Cozido, sem sal",
+    "description": "Beans, black, mature seeds, cooked, boiled, without salt",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 132,
+      "Proteína (g)": 8.86,
+      "Carboidratos (g)": 23.7,
+      "Gordura (g)": 0.54,
+      "Fibras (g)": 8.7,
+      "Açúcares (g)": 0.32,
+      "Sódio (mg)": 1.0
+    },
+    "portions": []
+  },
+  {
+    "id": "175200",
+    "name": "Feijão pinto (tipo carioca)",
+    "category": "Leguminosas",
+    "prep": "Cozido, sem sal",
+    "description": "Beans, pinto, mature seeds, cooked, boiled, without salt",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 143,
+      "Proteína (g)": 9.01,
+      "Carboidratos (g)": 26.2,
+      "Gordura (g)": 0.65,
+      "Fibras (g)": 9.0,
+      "Açúcares (g)": 0.34,
+      "Sódio (mg)": 1.0
+    },
+    "portions": []
+  },
+  {
+    "id": "171477",
+    "name": "Peito de frango",
+    "category": "Proteínas",
+    "prep": "Assado, somente carne",
+    "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 165,
+      "Proteína (g)": 31.0,
+      "Carboidratos (g)": 0.0,
+      "Gordura (g)": 3.57,
+      "Fibras (g)": 0.0,
+      "Açúcares (g)": 0.0,
+      "Sódio (mg)": 74.0
+    },
+    "portions": []
+  },
+  {
+    "id": "173424",
+    "name": "Ovo inteiro",
+    "category": "Proteínas",
+    "prep": "Cozido",
+    "description": "Egg, whole, cooked, hard-boiled",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 155,
+      "Proteína (g)": 12.6,
+      "Carboidratos (g)": 1.12,
+      "Gordura (g)": 10.6,
+      "Fibras (g)": 0.0,
+      "Açúcares (g)": 1.12,
+      "Sódio (mg)": 124
+    },
+    "portions": [
+      {
+        "label": "1 ovo grande (parte comestível)",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "175177",
+    "name": "Tilápia",
+    "category": "Proteínas",
+    "prep": "Cozida por calor seco",
+    "description": "Fish, tilapia, cooked, dry heat",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 128,
+      "Proteína (g)": 26.2,
+      "Carboidratos (g)": 0.0,
+      "Gordura (g)": 2.65,
+      "Fibras (g)": 0.0,
+      "Açúcares (g)": 0.0,
+      "Sódio (mg)": 56.0
+    },
+    "portions": []
+  },
+  {
+    "id": "170440",
+    "name": "Batata inglesa",
+    "category": "Tubérculos",
+    "prep": "Cozida sem casca, sem sal",
+    "description": "Potatoes, boiled, cooked without skin, flesh, without salt",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 86.0,
+      "Proteína (g)": 1.71,
+      "Carboidratos (g)": 20.0,
+      "Gordura (g)": 0.1,
+      "Fibras (g)": 1.8,
+      "Açúcares (g)": 0.89,
+      "Sódio (mg)": 5.0
+    },
+    "portions": []
+  },
+  {
+    "id": "169985",
+    "name": "Mandioca",
+    "category": "Tubérculos",
+    "prep": "Crua — referência, não consumir crua",
+    "description": "Cassava, raw",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 160,
+      "Proteína (g)": 1.36,
+      "Carboidratos (g)": 38.1,
+      "Gordura (g)": 0.28,
+      "Fibras (g)": 1.8,
+      "Açúcares (g)": 1.7,
+      "Sódio (mg)": 14.0
+    },
+    "portions": []
+  },
+  {
+    "id": "173904",
+    "name": "Aveia em flocos",
+    "category": "Cereais",
+    "prep": "Seca, não fortificada",
+    "description": "Cereals, oats, regular and quick, not fortified, dry",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 379,
+      "Proteína (g)": 13.2,
+      "Carboidratos (g)": 67.7,
+      "Gordura (g)": 6.52,
+      "Fibras (g)": 10.1,
+      "Açúcares (g)": 0.99,
+      "Sódio (mg)": 6.0
+    },
+    "portions": []
+  },
+  {
+    "id": "172688",
+    "name": "Pão integral",
+    "category": "Cereais",
+    "prep": "Pronto, comercial",
+    "description": "Bread, whole-wheat, commercially prepared",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 252,
+      "Proteína (g)": 12.4,
+      "Carboidratos (g)": 42.7,
+      "Gordura (g)": 3.5,
+      "Fibras (g)": 6.0,
+      "Açúcares (g)": 4.34,
+      "Sódio (mg)": 455
+    },
+    "portions": []
+  },
+  {
+    "id": "168928",
+    "name": "Macarrão",
+    "category": "Cereais",
+    "prep": "Cozido, sem sal, não enriquecido",
+    "description": "Pasta, cooked, unenriched, without added salt",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 158,
+      "Proteína (g)": 5.8,
+      "Carboidratos (g)": 30.9,
+      "Gordura (g)": 0.93,
+      "Fibras (g)": 1.8,
+      "Açúcares (g)": 0.56,
+      "Sódio (mg)": 1.0
+    },
+    "portions": []
+  },
+  {
+    "id": "173944",
+    "name": "Banana",
+    "category": "Frutas",
+    "prep": "Crua",
+    "description": "Bananas, raw",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 89.0,
+      "Proteína (g)": 1.09,
+      "Carboidratos (g)": 22.8,
+      "Gordura (g)": 0.33,
+      "Fibras (g)": 2.6,
+      "Açúcares (g)": 12.2,
+      "Sódio (mg)": 1.0
+    },
+    "portions": []
+  },
+  {
+    "id": "168202",
+    "name": "Maçã Golden Delicious",
+    "category": "Frutas",
+    "prep": "Crua, com casca",
+    "description": "Apples, raw, golden delicious, with skin",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 57.0,
+      "Proteína (g)": 0.28,
+      "Carboidratos (g)": 13.6,
+      "Gordura (g)": 0.15,
+      "Fibras (g)": 2.4,
+      "Açúcares (g)": 10.0,
+      "Sódio (mg)": 2.0
+    },
+    "portions": []
+  },
+  {
+    "id": "169097",
+    "name": "Laranja",
+    "category": "Frutas",
+    "prep": "Crua",
+    "description": "Oranges, raw, all commercial varieties",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 47.0,
+      "Proteína (g)": 0.94,
+      "Carboidratos (g)": 11.8,
+      "Gordura (g)": 0.12,
+      "Fibras (g)": 2.4,
+      "Açúcares (g)": 9.35,
+      "Sódio (mg)": 0.0
+    },
+    "portions": []
+  },
+  {
+    "id": "170457",
+    "name": "Tomate",
+    "category": "Verduras e legumes",
+    "prep": "Cru",
+    "description": "Tomatoes, red, ripe, raw, year round average",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 18.0,
+      "Proteína (g)": 0.88,
+      "Carboidratos (g)": 3.89,
+      "Gordura (g)": 0.2,
+      "Fibras (g)": 1.2,
+      "Açúcares (g)": 2.63,
+      "Sódio (mg)": 5.0
+    },
+    "portions": []
+  },
+  {
+    "id": "169967",
+    "name": "Brócolis",
+    "category": "Verduras e legumes",
+    "prep": "Cozido, escorrido, sem sal",
+    "description": "Broccoli, cooked, boiled, drained, without salt",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 35.0,
+      "Proteína (g)": 2.38,
+      "Carboidratos (g)": 7.18,
+      "Gordura (g)": 0.41,
+      "Fibras (g)": 3.3,
+      "Açúcares (g)": 1.39,
+      "Sódio (mg)": 41.0
+    },
+    "portions": []
+  },
+  {
+    "id": "171284",
+    "name": "Iogurte natural integral",
+    "category": "Laticínios",
+    "prep": "Pronto",
+    "description": "Yogurt, plain, whole milk",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 61.0,
+      "Proteína (g)": 3.47,
+      "Carboidratos (g)": 4.66,
+      "Gordura (g)": 3.25,
+      "Fibras (g)": 0.0,
+      "Açúcares (g)": 4.66,
+      "Sódio (mg)": 46.0
+    },
+    "portions": []
+  },
+  {
+    "id": "171265",
+    "name": "Leite integral",
+    "category": "Laticínios",
+    "prep": "3,25% de gordura, vitamina D adicionada",
+    "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 61,
+      "Proteína (g)": 3.15,
+      "Carboidratos (g)": 4.8,
+      "Gordura (g)": 3.25,
+      "Fibras (g)": 0,
+      "Açúcares (g)": 5.05,
+      "Sódio (mg)": 43
+    },
+    "portions": [
+      {
+        "label": "1 xícara USDA",
+        "grams": 244
+      },
+      {
+        "label": "1 colher de sopa",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "171794",
+    "name": "Carne bovina moída",
+    "category": "Proteínas",
+    "prep": "90% magra, dourada na frigideira",
+    "description": "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 230,
+      "Proteína (g)": 28.4,
+      "Carboidratos (g)": 0,
+      "Gordura (g)": 12,
+      "Fibras (g)": 0,
+      "Açúcares (g)": 0,
+      "Sódio (mg)": 87
+    },
+    "portions": []
+  },
+  {
+    "id": "170393",
+    "name": "Cenoura",
+    "category": "Verduras e legumes",
+    "prep": "Crua",
+    "description": "Carrots, raw",
+    "source": "USDA FoodData Central · SR Legacy",
+    "nutrients": {
+      "kcal": 41,
+      "Proteína (g)": 0.93,
+      "Carboidratos (g)": 9.58,
+      "Gordura (g)": 0.24,
+      "Fibras (g)": 2.8,
+      "Açúcares (g)": 4.74,
+      "Sódio (mg)": 69
+    },
+    "portions": []
+  }
+]

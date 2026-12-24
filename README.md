@@ -1,31 +1,20 @@
-# Tecnosaude
+# Tecno Saúde + RITMO
+Consultoria fitness com vitrine pública e aplicativo protegido no mesmo domínio. O projeto é Next.js + TypeScript + Tailwind + Supabase.
 
-Site público da consultoria fitness Tecnosaude.
+## Fluxo
+1. Na vitrine, o visitante escolhe Treino (R$ 95/mês), Dieta (R$ 95/mês) ou Dieta + Treino (R$ 180/mês), preços preservados do site original.
+2. A página /ritmo recebe o plano no link, permite criar conta ou entrar e exibe a ficha protegida. Os dados de saúde opcionais são guardados no Supabase, nunca no localStorage da vitrine nem na mensagem de WhatsApp. A confirmação de e-mail exige retorno à mesma origem /ritmo.
+3. O gestor acessa /ritmo, Gestão, visualiza a ficha e muda o status para "Plano em preparação" após confirmar a contratação por fora. Vincule um profissional quando necessário.
+4. Abra o perfil do aluno e cadastre a ficha em Treinos e/ou Alimentação > Refeições, mais metas e orientações, de acordo com o plano contratado. Use um profissional devidamente habilitado para cada serviço. O sistema não prescreve automaticamente.
+5. O gestor seleciona "Plano liberado" após revisar. O banco exige pelo menos um exercício para Treino e uma refeição para Dieta (ambos no combinado). Alunos pendentes não acessam os diários; alunos ativos podem registrar seu progresso sem reescrever a prescrição. "Acesso suspenso" revoga acesso a diário e fotos, preservando dados.
+6. Gestão manual da contratação/renovação. Não há gateway, cobrança recorrente, webhook, vencimento automático ou pagamento simulado. Um pedido por conta; trocas/renovações precisam de processo administrativo. O WhatsApp serve para contato, sem informações de saúde no texto.
 
-## Antes de divulgar o site
-
-1. Abra `script.js`.
-2. Localize `whatsappNumber` dentro de `CONFIG`.
-3. Substitua `5511999999999` pelo seu número real, usando apenas números:
-   - código do país (`55`);
-   - DDD;
-   - número do WhatsApp.
-4. Faça o commit e aguarde o GitHub Pages atualizar.
-
-Exemplo para `(11) 98765-4321`:
-
-```js
-whatsappNumber: "5511987654321"
-```
-
-## Funcionamento
-
-- O visitante informa nome, telefone e consentimento antes de começar.
-- O plano precisa ser selecionado antes do formulário.
-- O formulário é dividido em cinco etapas e valida os campos obrigatórios.
-- Ao enviar, os dados são formatados e enviados para o WhatsApp configurado.
-- O formulário usa `localStorage` apenas como rascunho no navegador; ele não substitui um banco de dados.
-
-## Publicação
-
-No GitHub, abra `Settings > Pages`, selecione `Deploy from a branch`, escolha `main` e `/(root)`, e salve.
+## Configuração antes de publicar
+- Instale Node.js 24 (ou compatível) e execute npm ci; npm run dev. Vitrine em /; área /ritmo. Sem variáveis de Supabase, o aplicativo bloqueia acesso por segurança.
+- Em um projeto Supabase **novo**, execute SQL 001.sql, 002_validation.sql e 003_consultations.sql nessa ordem. Se já usa o esquema Ritmo, faça backup; aplique somente migrations ainda ausentes. A 003 revoga acesso dos alunos sem consultoria ativa, inclusive alunos existentes. Migre os vínculos manualmente com consentimento e teste primeiro em ambiente separado.
+- Configure variáveis de ambiente no Vercel e .env.local conforme .env.example. Nunca use service_role no cliente; USDA_API_KEY é opcional, exclusivamente servidor.
+- Configure Auth e SMTP, URL do site https://tecno-saude.vercel.app e redirecionamentos permitidos para /ritmo (e URLs de preview controladas). Para recuperação e confirmação de e-mail, use a mesma origem. Cadastre o primeiro gestor e confirme e-mail; no SQL Editor, execute `update public.members set role='admin' where id='UUID-DO-USUARIO';` substituindo pelo UUID real do Auth. Reabra a sessão.
+- Na Vercel, confirme que o projeto aponta para este repositório, raiz "." e Framework Preset Next.js. Use npm run build. Configure variáveis em Preview primeiro; só depois promova/merge a branch revisada. O site estático original fica na raiz do repositório como referência; a vitrine servida pelo Next está em public/site. Não usar GitHub Pages para o app Next.
+- Revise política de privacidade, base legal, consentimento, exclusão/retenção de dados sensíveis, termos da consultoria, autorização profissional, configuração de backup e logs. O consentimento inicial não substitui análise de conformidade. O repositório é público: nunca enviar fichas reais, backups pessoais, credenciais ou a versão HTML privada do RITMO.
+- O app usa autenticação Supabase e RLS: alunos veem só seus dados e só quando liberados; staff vê alunos vinculados, admin tem acesso gerencial. Fotos pessoais ficam restritas ao próprio aluno. Portal não fornece cobrança automática. Catálogo inicial de 21 alimentos com fonte e ID USDA, resultados ausentes não viram zero. Integrações e limitações da versão Ritmo 2.0 continuam aplicáveis (catálogo inicial, mídia licenciada por link, busca GTIN com chave, sem scanner de câmera).
+- Validação: npm run build; npm install --no-save @electric-sql/pglite; node supabase/test-consultations.mjs (ambiente simulado, não o servidor real). Repetir testes com quatro contas e dados fictícios em Supabase Preview antes de operar.

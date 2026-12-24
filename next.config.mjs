@@ -1,0 +1,1 @@
+export default {devIndicators:false,experimental:{cpus:2},poweredByHeader:false,async rewrites(){return [{source:"/",destination:"/site/index.html"}]},async headers(){return [{source:"/ritmo",headers:[{key:"Cache-Control",value:"private, no-store"},{key:"X-Robots-Tag",value:"noindex, nofollow"}]}]}}

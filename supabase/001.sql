@@ -1,0 +1,30 @@
+begin;
+create table public.members(id uuid primary key references auth.users on delete cascade, label text not null, role text not null default 'aluno' check(role in ('admin','profissional','aluno')),coach uuid references public.members on delete set null);
+create table public.journals(id uuid primary key references public.members on delete cascade,data jsonb not null default '{}',rev int not null default 0,check(jsonb_typeof(data)='object' and octet_length(data::text)<3000000));
+create table public.branding(id int primary key check(id=1),data jsonb not null);
+insert into public.branding values(1,'{}');
+create function public.enroll() returns trigger language plpgsql security definer set search_path='' as $$
+begin
+insert into public.members(id,label) values(new.id,coalesce(new.email,new.id::text));
+insert into public.journals(id) values(new.id);return new;
+end $$;
+create trigger enroll after insert on auth.users for each row execute function public.enroll();
+insert into public.members(id,label) select id,coalesce(email,id::text) from auth.users;
+insert into public.journals(id) select id from public.members;
+create function public.my_role() returns text stable language sql security definer set search_path='' as $$select role from public.members where id=auth.uid()$$;
+alter table public.members enable row level security;
+alter table public.journals enable row level security;
+alter table public.branding enable row level security;
+revoke all on public.members,public.journals,public.branding from anon,authenticated;
+grant select on public.members,public.journals,public.branding to authenticated;
+grant update(role,coach) on public.members to authenticated;
+grant update(data,rev) on public.journals to authenticated;
+grant update(data) on public.branding to authenticated;
+create policy roster on public.members for select to authenticated using(id=auth.uid() or public.my_role()='admin' or (public.my_role()='profissional' and coach=auth.uid() and role='aluno'));
+create policy manage on public.members for update to authenticated using(public.my_role()='admin' and id<>auth.uid()) with check(public.my_role()='admin' and id<>auth.uid());
+create policy access_log on public.journals for all to authenticated using(exists(select 1 from public.members m where m.id=journals.id)) with check(exists(select 1 from public.members m where m.id=journals.id));
+create policy view_brand on public.branding for select to authenticated using(true);
+create policy edit_brand on public.branding for update to authenticated using(public.my_role()='admin') with check(public.my_role()='admin');
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('ritmo-private','ritmo-private',false,3145728,array['image/jpeg','image/png','image/webp']);
+create policy personal_media on storage.objects for all to authenticated using(bucket_id='ritmo-private' and (storage.foldername(name))[1]=auth.uid()::text) with check(bucket_id='ritmo-private' and (storage.foldername(name))[1]=auth.uid()::text);
+commit;

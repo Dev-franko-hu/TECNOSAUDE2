@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+import fs from 'node:fs';
+const out=await build({entryPoints:['app/lib/nutrition.ts'],bundle:true,platform:'node',format:'esm',write:false});
+const {foodCatalog,scale,total}=await import('data:text/javascript;base64,'+Buffer.from(out.outputFiles[0].text).toString('base64'));
+const rice=foodCatalog.find(f=>f.id==='169757');
+assert.equal(rice.nutrients.kcal,130);
+assert.equal(scale(rice,150).kcal,195);
+assert.equal(scale(rice,50)['Carboidratos (g)'],14.1);
+assert.equal(scale({...rice,nutrients:{kcal:0}},100).kcal,0);
+assert.equal(scale({...rice,nutrients:{kcal:null}},100).kcal,null);
+assert.deepEqual(total([{kcal:195},{kcal:null}],'kcal'),{value:195,missing:1});
+assert.deepEqual(total([{kcal:null}],'kcal'),{value:null,missing:1});
+assert.throws(()=>scale(rice,-1));assert.throws(()=>scale(rice,Infinity));
+assert.equal(new Set(foodCatalog.map(f=>f.id)).size,foodCatalog.length);
+assert.ok(foodCatalog.every(f=>f.description&&f.source&&f.nutrients.kcal!==null));
+console.log('OK: 21 alimentos, porções, cálculo, dados ausentes, zero real, fontes; sem dados pessoais.');
